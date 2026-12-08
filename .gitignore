@@ -1,0 +1,7 @@
+node_modules/
+.next/
+.vercel/
+.env*
+!.env.example
+npm-debug.log*
+MUHAMMAD_IMRAN_SHAH_CV_Updated.docx
