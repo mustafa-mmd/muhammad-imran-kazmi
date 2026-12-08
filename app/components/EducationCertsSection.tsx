@@ -9,7 +9,7 @@ export function EducationCertsSection() {
   return (
     <section
       id="education"
-      className="mx-auto max-w-7xl px-5 py-24 sm:px-8 lg:py-32"
+      className="mx-auto max-w-7xl px-4 py-16 sm:px-8 sm:py-24 lg:py-28"
     >
       <SectionHeading
         index="06"
@@ -22,7 +22,7 @@ export function EducationCertsSection() {
       <div className="grid gap-10 lg:grid-cols-2 lg:gap-12">
         {/* Left: Vertical Education Stepper */}
         <div>
-          <div className="mb-6 flex items-center gap-2.5 font-[family-name:var(--font-mono)] text-xs tracking-[0.2em] text-[#22D3EE] uppercase">
+          <div className="mb-6 flex items-center gap-2.5 font-[family-name:var(--font-mono)] text-xs font-semibold tracking-[0.2em] text-[var(--secondary-text)] uppercase">
             <GraduationCap className="h-4 w-4" />
             <span>Academic Timeline</span>
           </div>
@@ -30,7 +30,7 @@ export function EducationCertsSection() {
           <div className="relative space-y-5 pl-7">
             <div
               aria-hidden="true"
-              className="absolute top-2 bottom-2 left-2.5 w-px bg-gradient-to-b from-[#7C5CFF] via-[#22D3EE]/40 to-white/10"
+              className="absolute top-2 bottom-2 left-2.5 w-[2px] bg-gradient-to-b from-[var(--primary)] via-[var(--secondary)] to-[var(--border-subtle)]"
             />
 
             {portfolioData.education.map((edu, index) => (
@@ -40,34 +40,36 @@ export function EducationCertsSection() {
                 whileInView={{ opacity: 1, x: 0 }}
                 viewport={{ once: true, amount: 0.25 }}
                 transition={{ duration: 0.45, delay: index * 0.06 }}
-                className="glass-card relative rounded-2xl p-5 transition-colors hover:border-[#7C5CFF]/35"
+                className="glass-card relative rounded-2xl p-5 transition-colors hover:border-[var(--primary-border)]"
               >
                 <span
                   aria-hidden="true"
-                  className={`absolute top-6 -left-[23px] h-3 w-3 rounded-full border-2 border-[#060913] ${
+                  className={`absolute top-6 -left-[24px] h-3.5 w-3.5 rounded-full border-2 border-[var(--timeline-dot-border)] ${
                     edu.inProgress
-                      ? "bg-[#22D3EE] shadow-[0_0_12px_#22D3EE]"
-                      : "bg-[#7C5CFF]"
+                      ? "bg-[var(--secondary)] shadow-[0_0_12px_var(--secondary)]"
+                      : "bg-[var(--primary)]"
                   }`}
                 />
 
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <h3 className="font-[family-name:var(--font-display)] text-base font-bold text-[#E8ECF8] sm:text-lg">
+                  <h3 className="font-[family-name:var(--font-display)] text-base font-bold text-[var(--text-main)] sm:text-lg">
                     {edu.degree}
                   </h3>
                   <span
-                    className={`rounded-full px-2.5 py-0.5 font-[family-name:var(--font-mono)] text-[11px] ${
+                    className={`rounded-full px-2.5 py-0.5 font-[family-name:var(--font-mono)] text-[11px] font-semibold ${
                       edu.inProgress
-                        ? "border border-[#22D3EE]/40 bg-[#22D3EE]/12 text-[#22D3EE]"
-                        : "border border-white/10 bg-[#141B33] text-[#8B95B5]"
+                        ? "border border-[var(--secondary-border)] bg-[var(--secondary-soft)] text-[var(--secondary-text)]"
+                        : "border border-[var(--border-subtle)] bg-[var(--elevated)] text-[var(--text-muted)]"
                     }`}
                   >
                     {edu.yearOrStatus}
                   </span>
                 </div>
 
-                <p className="mt-1 text-sm text-[#8B95B5]">{edu.institution}</p>
-                <p className="mt-2 font-[family-name:var(--font-mono)] text-xs text-[#E8ECF8]/80">
+                <p className="mt-1 text-sm text-[var(--text-muted)]">
+                  {edu.institution}
+                </p>
+                <p className="mt-2 font-[family-name:var(--font-mono)] text-xs font-medium text-[var(--text-secondary)]">
                   {edu.detail}
                 </p>
               </motion.div>
@@ -77,7 +79,7 @@ export function EducationCertsSection() {
 
         {/* Right: Certification Cards */}
         <div>
-          <div className="mb-6 flex items-center gap-2.5 font-[family-name:var(--font-mono)] text-xs tracking-[0.2em] text-[#7C5CFF] uppercase">
+          <div className="mb-6 flex items-center gap-2.5 font-[family-name:var(--font-mono)] text-xs font-semibold tracking-[0.2em] text-[var(--primary-text)] uppercase">
             <BadgeCheck className="h-4 w-4" />
             <span>Professional Certifications</span>
           </div>
@@ -94,18 +96,18 @@ export function EducationCertsSection() {
                 className="glass-card glass-border-gradient flex flex-col justify-between gap-3 rounded-2xl p-5"
               >
                 <div className="flex items-start justify-between gap-3">
-                  <h3 className="font-[family-name:var(--font-display)] text-base font-semibold text-[#E8ECF8]">
+                  <h3 className="font-[family-name:var(--font-display)] text-base font-semibold text-[var(--text-main)]">
                     {cert.title}
                   </h3>
-                  <span className="shrink-0 rounded-full border border-white/10 bg-[#141B33] px-2.5 py-0.5 font-[family-name:var(--font-mono)] text-[11px] text-[#22D3EE]">
+                  <span className="shrink-0 rounded-full border border-[var(--border-subtle)] bg-[var(--elevated)] px-2.5 py-0.5 font-[family-name:var(--font-mono)] text-[11px] font-semibold text-[var(--secondary-text)]">
                     {cert.year}
                   </span>
                 </div>
 
-                <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-[#8B95B5]">
+                <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-[var(--text-muted)]">
                   <span>{cert.issuer}</span>
                   {cert.detail ? (
-                    <span className="font-[family-name:var(--font-mono)] text-[#E8ECF8]/80">
+                    <span className="font-[family-name:var(--font-mono)] font-medium text-[var(--text-secondary)]">
                       {cert.detail}
                     </span>
                   ) : null}

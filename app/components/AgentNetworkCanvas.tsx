@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { useTheme } from "./ThemeProvider";
 
 interface NodePoint {
   x: number;
@@ -21,6 +22,12 @@ interface DataPacket {
 
 export function AgentNetworkCanvas() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
+  const { theme } = useTheme();
+  const themeRef = useRef(theme);
+
+  useEffect(() => {
+    themeRef.current = theme;
+  }, [theme]);
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -54,7 +61,7 @@ export function AgentNetworkCanvas() {
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
       const isMobile = width < 768;
-      const count = isMobile ? 24 : 54;
+      const count = isMobile ? 22 : 52;
 
       nodes = Array.from({ length: count }, (_, i) => ({
         x: Math.random() * width,
@@ -76,8 +83,13 @@ export function AgentNetworkCanvas() {
     };
 
     const drawFrame = (animate: boolean) => {
+      const isDark = themeRef.current === "dark";
+      const violetRgb = isDark ? "124, 92, 255" : "91, 61, 245";
+      const cyanRgb = isDark ? "34, 211, 238" : "8, 145, 178";
+      const edgeScale = isDark ? 0.24 : 0.22;
+
       ctx.clearRect(0, 0, width, height);
-      const maxDist = width < 768 ? 125 : 165;
+      const maxDist = width < 768 ? 120 : 165;
 
       if (animate) {
         for (const node of nodes) {
@@ -95,7 +107,6 @@ export function AgentNetworkCanvas() {
           node.vx *= 0.992;
           node.vy *= 0.992;
 
-          // Keep gentle baseline drift
           const speed = Math.hypot(node.vx, node.vy);
           if (speed < 0.16) {
             node.vx += (Math.random() - 0.5) * 0.04;
@@ -133,14 +144,14 @@ export function AgentNetworkCanvas() {
           const b = nodes[j];
           const dist = Math.hypot(a.x - b.x, a.y - b.y);
           if (dist < maxDist) {
-            const alpha = (1 - dist / maxDist) * 0.24;
+            const alpha = (1 - dist / maxDist) * edgeScale;
             ctx.beginPath();
             ctx.moveTo(a.x, a.y);
             ctx.lineTo(b.x, b.y);
             ctx.strokeStyle =
               a.isHub || b.isHub
-                ? `rgba(124, 92, 255, ${alpha * 1.35})`
-                : `rgba(34, 211, 238, ${alpha})`;
+                ? `rgba(${violetRgb}, ${alpha * 1.35})`
+                : `rgba(${cyanRgb}, ${alpha})`;
             ctx.lineWidth = a.isHub || b.isHub ? 1.1 : 0.75;
             ctx.stroke();
             activePairs.push([i, j, dist]);
@@ -157,7 +168,7 @@ export function AgentNetworkCanvas() {
             ctx.beginPath();
             ctx.moveTo(node.x, node.y);
             ctx.lineTo(mouse.x, mouse.y);
-            ctx.strokeStyle = `rgba(34, 211, 238, ${alpha})`;
+            ctx.strokeStyle = `rgba(${cyanRgb}, ${alpha})`;
             ctx.lineWidth = 0.9;
             ctx.stroke();
           }
@@ -189,11 +200,17 @@ export function AgentNetworkCanvas() {
           ctx.arc(px, py, 2.3, 0, Math.PI * 2);
           ctx.fillStyle =
             packet.hue === "cyan"
-              ? "rgba(34, 211, 238, 0.95)"
-              : "rgba(124, 92, 255, 0.95)";
+              ? `rgba(${cyanRgb}, 0.95)`
+              : `rgba(${violetRgb}, 0.95)`;
           ctx.shadowColor =
-            packet.hue === "cyan" ? "#22D3EE" : "#7C5CFF";
-          ctx.shadowBlur = 10;
+            packet.hue === "cyan"
+              ? isDark
+                ? "#22D3EE"
+                : "#0891B2"
+              : isDark
+                ? "#7C5CFF"
+                : "#5B3DF5";
+          ctx.shadowBlur = isDark ? 10 : 7;
           ctx.fill();
           ctx.shadowBlur = 0;
         }
@@ -204,14 +221,14 @@ export function AgentNetworkCanvas() {
         ctx.beginPath();
         ctx.arc(node.x, node.y, node.radius, 0, Math.PI * 2);
         ctx.fillStyle = node.isHub
-          ? "rgba(124, 92, 255, 0.85)"
-          : "rgba(34, 211, 238, 0.55)";
+          ? `rgba(${violetRgb}, ${isDark ? 0.85 : 0.72})`
+          : `rgba(${cyanRgb}, ${isDark ? 0.55 : 0.48})`;
         ctx.fill();
 
         if (node.isHub) {
           ctx.beginPath();
           ctx.arc(node.x, node.y, node.radius + 4, 0, Math.PI * 2);
-          ctx.strokeStyle = "rgba(124, 92, 255, 0.28)";
+          ctx.strokeStyle = `rgba(${violetRgb}, ${isDark ? 0.28 : 0.25})`;
           ctx.lineWidth = 1;
           ctx.stroke();
         }
@@ -305,7 +322,7 @@ export function AgentNetworkCanvas() {
     <canvas
       ref={canvasRef}
       aria-hidden="true"
-      className="pointer-events-none absolute inset-0 h-full w-full opacity-75"
+      className="pointer-events-none absolute inset-0 h-full w-full opacity-80"
     />
   );
 }

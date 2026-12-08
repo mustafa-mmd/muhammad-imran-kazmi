@@ -5,3 +5,4 @@ node_modules/
 !.env.example
 npm-debug.log*
 MUHAMMAD_IMRAN_SHAH_CV_Updated.docx
+.env.local

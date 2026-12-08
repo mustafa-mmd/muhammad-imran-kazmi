@@ -38,7 +38,6 @@ function BentoSkillCard({
       active: true,
     });
 
-    // Subtle 3D tilt (max +-5 deg)
     rotateY.set((px - 0.5) * 9);
     rotateX.set((0.5 - py) * 9);
   };
@@ -50,7 +49,7 @@ function BentoSkillCard({
   };
 
   const spanClass =
-    group.span === "wide" ? "md:col-span-2 lg:col-span-3" : "lg:col-span-2";
+    group.span === "wide" ? "md:col-span-1 lg:col-span-3" : "lg:col-span-2";
 
   return (
     <motion.div
@@ -70,7 +69,7 @@ function BentoSkillCard({
             ? undefined
             : { rotateX: springRotateX, rotateY: springRotateY }
         }
-        className="glass-card relative h-full overflow-hidden rounded-2xl p-6 sm:p-7"
+        className="glass-card relative h-full overflow-hidden rounded-2xl p-5 sm:p-7"
       >
         {/* Cursor-following spotlight border & ambient sheen */}
         <div
@@ -78,7 +77,7 @@ function BentoSkillCard({
           className="pointer-events-none absolute inset-0 rounded-2xl transition-opacity duration-300"
           style={{
             opacity: spotlight.active ? 1 : 0,
-            background: `radial-gradient(320px circle at ${spotlight.x}% ${spotlight.y}%, rgba(34, 211, 238, 0.16), rgba(124, 92, 255, 0.08) 45%, transparent 72%)`,
+            background: `radial-gradient(320px circle at ${spotlight.x}% ${spotlight.y}%, var(--secondary-soft), var(--primary-soft) 45%, transparent 72%)`,
           }}
         />
         <div
@@ -87,7 +86,7 @@ function BentoSkillCard({
           style={{
             opacity: spotlight.active ? 1 : 0,
             padding: "1px",
-            background: `radial-gradient(240px circle at ${spotlight.x}% ${spotlight.y}%, rgba(34, 211, 238, 0.7), rgba(124, 92, 255, 0.35) 50%, transparent 75%)`,
+            background: `radial-gradient(240px circle at ${spotlight.x}% ${spotlight.y}%, var(--secondary), var(--primary) 50%, transparent 75%)`,
             WebkitMask:
               "linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0)",
             WebkitMaskComposite: "xor",
@@ -95,24 +94,24 @@ function BentoSkillCard({
           }}
         />
 
-        <div className="relative z-10 flex h-full flex-col justify-between gap-6">
+        <div className="relative z-10 flex h-full flex-col justify-between gap-5 sm:gap-6">
           <div className="flex items-center justify-between">
-            <span className="font-[family-name:var(--font-mono)] text-xs tracking-[0.2em] text-[#7C5CFF]">
+            <span className="font-[family-name:var(--font-mono)] text-xs font-semibold tracking-[0.2em] text-[var(--primary-text)]">
               {group.number}
             </span>
-            <span className="h-1.5 w-1.5 rounded-full bg-[#22D3EE]" />
+            <span className="h-1.5 w-1.5 rounded-full bg-[var(--secondary)]" />
           </div>
 
           <div>
-            <h3 className="font-[family-name:var(--font-display)] text-xl font-bold text-[#E8ECF8] sm:text-2xl">
+            <h3 className="font-[family-name:var(--font-display)] text-lg font-bold text-[var(--text-main)] sm:text-2xl">
               {group.category}
             </h3>
 
-            <div className="mt-4 flex flex-wrap gap-2">
+            <div className="mt-3.5 flex flex-wrap gap-2 sm:mt-4">
               {group.items.map((item) => (
                 <span
                   key={item}
-                  className="rounded-lg border border-white/[0.08] bg-[#141B33]/80 px-3 py-1.5 text-xs font-medium text-[#E8ECF8]/90 transition-colors hover:border-[#22D3EE]/40 hover:text-[#22D3EE]"
+                  className="rounded-lg border border-[var(--border-subtle)] bg-[var(--elevated)] px-3 py-1.5 text-xs font-medium text-[var(--text-secondary)] transition-colors hover:border-[var(--secondary-border)] hover:bg-[var(--elevated-hover)] hover:text-[var(--secondary-text)]"
                 >
                   {item}
                 </span>
@@ -129,7 +128,7 @@ export function ExpertiseSection() {
   return (
     <section
       id="expertise"
-      className="mx-auto max-w-7xl px-5 py-24 sm:px-8 lg:py-32"
+      className="mx-auto max-w-7xl px-4 py-16 sm:px-8 sm:py-24 lg:py-28"
     >
       <SectionHeading
         index="02"

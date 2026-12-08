@@ -12,41 +12,50 @@ export type Theme = "light" | "dark";
 
 interface ThemeContextValue {
   theme: Theme;
+  mounted: boolean;
   toggleTheme: () => void;
+  setTheme: (theme: Theme) => void;
 }
 
 const ThemeContext = createContext<ThemeContextValue>({
   theme: "light",
+  mounted: false,
   toggleTheme: () => {},
+  setTheme: () => {},
 });
 
+function applyThemeToDocument(next: Theme) {
+  document.documentElement.dataset.theme = next;
+  document.documentElement.classList.toggle("dark", next === "dark");
+}
+
 export function ThemeProvider({ children }: { children: ReactNode }) {
-  const [theme, setTheme] = useState<Theme>("light");
+  const [theme, setThemeState] = useState<Theme>("light");
+  const [mounted, setMounted] = useState(false);
 
   useEffect(() => {
     const saved = window.localStorage.getItem("portfolio-theme");
     const initial: Theme = saved === "dark" ? "dark" : "light";
-    document.documentElement.dataset.theme = initial;
-    document.documentElement.classList.toggle("dark", initial === "dark");
-    if (initial !== "light") {
-      // Sync React state once if user previously chose dark
-      const id = window.requestAnimationFrame(() => setTheme(initial));
-      return () => window.cancelAnimationFrame(id);
-    }
+    applyThemeToDocument(initial);
+    const id = window.requestAnimationFrame(() => {
+      setThemeState(initial);
+      setMounted(true);
+    });
+    return () => window.cancelAnimationFrame(id);
   }, []);
 
+  const setTheme = (next: Theme) => {
+    applyThemeToDocument(next);
+    window.localStorage.setItem("portfolio-theme", next);
+    setThemeState(next);
+  };
+
   const toggleTheme = () => {
-    setTheme((prev) => {
-      const next: Theme = prev === "light" ? "dark" : "light";
-      document.documentElement.dataset.theme = next;
-      document.documentElement.classList.toggle("dark", next === "dark");
-      window.localStorage.setItem("portfolio-theme", next);
-      return next;
-    });
+    setTheme(theme === "light" ? "dark" : "light");
   };
 
   return (
-    <ThemeContext.Provider value={{ theme, toggleTheme }}>
+    <ThemeContext.Provider value={{ theme, mounted, toggleTheme, setTheme }}>
       {children}
     </ThemeContext.Provider>
   );

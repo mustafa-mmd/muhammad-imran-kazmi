@@ -27,7 +27,7 @@ const siteUrl =
 
 export const viewport: Viewport = {
   themeColor: [
-    { media: "(prefers-color-scheme: light)", color: "#F6F8FC" },
+    { media: "(prefers-color-scheme: light)", color: "#F7F9FC" },
     { media: "(prefers-color-scheme: dark)", color: "#060913" },
   ],
   width: "device-width",

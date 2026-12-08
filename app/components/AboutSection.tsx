@@ -21,7 +21,7 @@ function RevealWord({
   progress: MotionValue<number>;
   range: [number, number];
 }) {
-  const opacity = useTransform(progress, range, [0.25, 1]);
+  const opacity = useTransform(progress, range, [0.28, 1]);
   return (
     <motion.span style={{ opacity }} className="inline-block">
       {word}
@@ -69,12 +69,12 @@ function StatCard({ stat, index }: { stat: StatItem; index: number }) {
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, amount: 0.25 }}
       transition={{ duration: 0.5, delay: index * 0.08 }}
-      className="glass-card glass-border-gradient group rounded-2xl p-6 transition-transform duration-300 hover:-translate-y-1"
+      className="glass-card glass-border-gradient group rounded-2xl p-5 transition-transform duration-300 hover:-translate-y-1 sm:p-6"
     >
-      <div className="font-[family-name:var(--font-display)] text-4xl font-bold tracking-tight sm:text-5xl">
+      <div className="font-[family-name:var(--font-display)] text-3xl font-bold tracking-tight sm:text-5xl">
         <span className="brand-gradient-text">{displayedValue}</span>
       </div>
-      <p className="mt-3 text-sm leading-snug text-[#8B95B5] group-hover:text-[#E8ECF8] transition-colors">
+      <p className="mt-2.5 text-sm leading-snug text-[var(--text-muted)] transition-colors group-hover:text-[var(--text-main)] sm:mt-3">
         {stat.label}
       </p>
     </motion.div>
@@ -92,7 +92,10 @@ export function AboutSection() {
   });
 
   return (
-    <section id="about" className="mx-auto max-w-7xl px-5 py-24 sm:px-8 lg:py-32">
+    <section
+      id="about"
+      className="mx-auto max-w-7xl px-4 py-16 sm:px-8 sm:py-24 lg:py-28"
+    >
       <SectionHeading
         index="01"
         label="About"
@@ -101,12 +104,12 @@ export function AboutSection() {
         subtitle="Bridging academic rigor in Generative AI with production-ready autonomous systems."
       />
 
-      <div className="grid gap-12 lg:grid-cols-[1.15fr_0.85fr] lg:items-start">
+      <div className="grid gap-8 lg:grid-cols-[1.15fr_0.85fr] lg:items-start lg:gap-12">
         {/* Word-by-word scroll reveal summary */}
-        <div className="glass-card rounded-3xl p-7 sm:p-10">
+        <div className="glass-card rounded-3xl p-6 sm:p-8 lg:p-10">
           <p
             ref={textRef}
-            className="flex flex-wrap gap-x-[0.34em] gap-y-1 text-lg leading-relaxed font-normal text-[#E8ECF8] sm:text-xl"
+            className="flex flex-wrap gap-x-[0.34em] gap-y-1 text-base leading-relaxed font-normal text-[var(--text-main)] sm:text-lg lg:text-xl"
           >
             {prefersReduced
               ? portfolioData.summary

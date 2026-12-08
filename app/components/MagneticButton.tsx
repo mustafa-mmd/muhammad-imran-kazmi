@@ -14,6 +14,7 @@ interface MagneticButtonProps {
   href?: string;
   target?: string;
   rel?: string;
+  download?: string | boolean;
   onClick?: () => void;
   type?: "button" | "submit" | "reset";
   disabled?: boolean;
@@ -26,6 +27,7 @@ export function MagneticButton({
   href,
   target,
   rel,
+  download,
   onClick,
   type = "button",
   disabled,
@@ -59,13 +61,14 @@ export function MagneticButton({
       onMouseLeave={handleMouseLeave}
       style={prefersReduced ? undefined : { x: springX, y: springY }}
       whileTap={prefersReduced ? undefined : { scale: 0.97 }}
-      className="inline-flex"
+      className="inline-flex w-full sm:w-auto"
     >
       {href ? (
         <a
           href={href}
           target={target}
           rel={rel}
+          download={download}
           aria-label={ariaLabel}
           className={className}
         >

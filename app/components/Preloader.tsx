@@ -11,7 +11,7 @@ export function Preloader() {
     if (prefersReduced) return;
     const timer = window.setTimeout(() => {
       setVisible(false);
-    }, 750);
+    }, 650);
     return () => window.clearTimeout(timer);
   }, [prefersReduced]);
 
@@ -23,27 +23,27 @@ export function Preloader() {
         <motion.div
           aria-hidden="true"
           initial={{ opacity: 1 }}
-          exit={{ opacity: 0, transition: { duration: 0.35, ease: "easeOut" } }}
-          className="fixed inset-0 z-[100] flex flex-col items-center justify-center bg-[#060913]"
+          exit={{ opacity: 0, transition: { duration: 0.32, ease: "easeOut" } }}
+          className="fixed inset-0 z-[100] flex flex-col items-center justify-center bg-[var(--bg)]"
         >
           <motion.div
             initial={{ opacity: 0, scale: 0.9 }}
             animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
+            transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
             className="flex flex-col items-center gap-4"
           >
-            <div className="flex h-16 w-16 items-center justify-center rounded-2xl border border-white/10 bg-[#0D1324] shadow-[0_0_40px_rgba(124,92,255,0.28)]">
-              <span className="font-[family-name:var(--font-display)] text-xl font-bold tracking-[0.18em] text-[#E8ECF8]">
-                MI<span className="text-[#22D3EE]">K</span>
+            <div className="glass-border-gradient flex h-16 w-16 items-center justify-center rounded-2xl bg-[var(--surface-solid)] shadow-[var(--card-shadow)]">
+              <span className="font-[family-name:var(--font-display)] text-xl font-bold tracking-[0.18em] text-[var(--text-main)]">
+                MI<span className="text-[var(--secondary-text)]">K</span>
               </span>
             </div>
-            <div className="h-[2px] w-32 overflow-hidden rounded-full bg-white/10">
+            <div className="h-[2.5px] w-32 overflow-hidden rounded-full bg-[var(--border-subtle)]">
               <motion.div
                 initial={{ scaleX: 0 }}
                 animate={{ scaleX: 1 }}
-                transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
+                transition={{ duration: 0.58, ease: [0.22, 1, 0.36, 1] }}
                 style={{ transformOrigin: "left" }}
-                className="h-full w-full bg-gradient-to-r from-[#7C5CFF] to-[#22D3EE]"
+                className="brand-gradient-bg h-full w-full"
               />
             </div>
           </motion.div>

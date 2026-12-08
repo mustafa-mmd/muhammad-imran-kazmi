@@ -8,31 +8,39 @@ export function MarqueeStrip() {
   return (
     <div
       aria-label="Core AI technologies and domains"
-      className="marquee-wrapper relative overflow-hidden border-y border-white/[0.08] bg-[#0D1324]/70 py-4 backdrop-blur-md"
+      className="marquee-wrapper relative overflow-hidden border-y border-[var(--border-subtle)] bg-[var(--surface)] py-3.5 backdrop-blur-md sm:py-4"
     >
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-y-0 left-0 z-10 w-20 bg-gradient-to-r from-[#060913] to-transparent"
+        className="pointer-events-none absolute inset-y-0 left-0 z-10 w-12 sm:w-20"
+        style={{
+          background:
+            "linear-gradient(to right, var(--marquee-fade), transparent)",
+        }}
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-y-0 right-0 z-10 w-20 bg-gradient-to-l from-[#060913] to-transparent"
+        className="pointer-events-none absolute inset-y-0 right-0 z-10 w-12 sm:w-20"
+        style={{
+          background:
+            "linear-gradient(to left, var(--marquee-fade), transparent)",
+        }}
       />
 
-      <div className="animate-marquee flex items-center gap-8">
+      <div className="animate-marquee flex items-center gap-6 sm:gap-8">
         {[0, 1].map((loopIdx) => (
           <div
             key={loopIdx}
             aria-hidden={loopIdx === 1}
-            className="flex shrink-0 items-center gap-8"
+            className="flex shrink-0 items-center gap-6 sm:gap-8"
           >
             {items.map((keyword) => (
               <span
                 key={`${loopIdx}-${keyword}`}
-                className="flex items-center gap-4 font-[family-name:var(--font-mono)] text-xs tracking-[0.18em] text-[#8B95B5] uppercase sm:text-sm"
+                className="flex items-center gap-3 font-[family-name:var(--font-mono)] text-[11px] font-medium tracking-[0.16em] text-[var(--text-muted)] uppercase sm:gap-4 sm:text-sm"
               >
-                <span className="h-1.5 w-1.5 rounded-full bg-gradient-to-r from-[#7C5CFF] to-[#22D3EE]" />
-                <span className="transition-colors hover:text-[#E8ECF8]">
+                <span className="brand-gradient-bg h-1.5 w-1.5 rounded-full" />
+                <span className="transition-colors hover:text-[var(--text-main)]">
                   {keyword}
                 </span>
               </span>
