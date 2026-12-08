@@ -2,6 +2,8 @@ import { NextResponse } from "next/server";
 import { readdir, readFile } from "node:fs/promises";
 import path from "node:path";
 
+export const runtime = "nodejs";
+
 export async function GET() {
   const publicDir = path.join(process.cwd(), "public");
   let entries: string[];
@@ -9,7 +11,10 @@ export async function GET() {
   try {
     entries = await readdir(publicDir);
   } catch {
-    return NextResponse.json({ error: "CV directory unavailable." }, { status: 404 });
+    return NextResponse.json(
+      { error: "CV directory unavailable." },
+      { status: 404 }
+    );
   }
 
   const preferredPdf = entries.find((f) => f.toLowerCase() === "cv.pdf");
@@ -24,6 +29,7 @@ export async function GET() {
   const isPdf = target.toLowerCase().endsWith(".pdf");
   const filePath = path.join(publicDir, target);
   const buffer = await readFile(filePath);
+  const downloadName = `Muhammad-Imran-Kazmi-CV.${isPdf ? "pdf" : "docx"}`;
 
   return new NextResponse(buffer, {
     status: 200,
@@ -31,7 +37,9 @@ export async function GET() {
       "Content-Type": isPdf
         ? "application/pdf"
         : "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
-      "Content-Disposition": `attachment; filename="Muhammad-Imran-Kazmi-CV.${isPdf ? "pdf" : "docx"}"`,
+      "Content-Disposition": `attachment; filename="${downloadName}"`,
+      "Content-Length": String(buffer.byteLength),
+      "X-Content-Type-Options": "nosniff",
       "Cache-Control": "public, max-age=3600",
     },
   });
